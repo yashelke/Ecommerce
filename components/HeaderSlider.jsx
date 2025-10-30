@@ -1,8 +1,23 @@
 import React, { useState, useEffect } from "react";
 import { assets } from "@/assets/assets";
 import Image from "next/image";
+import { Typewriter, useTypewriter } from "react-simple-typewriter";
+
+
 
 const HeaderSlider = () => {
+  const [typeEffect] = useTypewriter({
+    words: [
+      "Experience Pure Sound - Your Perfect Headphones Awaits!",
+      "Next-Level Gaming Starts Here - Discover PlayStation 5 Today!",
+      "Power Meets Elegance - Apple MacBook Pro is Here for you!",
+      "Timeless Style, Precision Performance - Casio Watch Collection!",
+    ],
+    loop: true,
+    typeSpeed: 50,
+    deleteSpeed: 30,
+    delaySpeed: 500,
+  });
   const sliderData = [
     {
       id: 1,
@@ -28,6 +43,15 @@ const HeaderSlider = () => {
       buttonText2: "Learn More",
       imgSrc: assets.header_macbook_image,
     },
+    {
+      id: 4,
+      title: "Timeless Style, Precision Performance - Casio Watch Collection!",
+      offer: "Special Offer 25% Off",
+      buttonText1: "Shop Now",
+      buttonText2: "View Collection",
+      imgSrc: assets.header_casio_watch,
+    }
+     
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -35,7 +59,7 @@ const HeaderSlider = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % sliderData.length);
-    }, 3000);
+    }, 2400);
     return () => clearInterval(interval);
   }, [sliderData.length]);
 
@@ -54,7 +78,7 @@ const HeaderSlider = () => {
         {sliderData.map((slide, index) => (
           <div
             key={slide.id}
-            className="flex flex-col-reverse md:flex-row items-center justify-between bg-[#E6E9F2] py-8 md:px-14 px-5 mt-6 rounded-xl min-w-full"
+            className="flex flex-col-reverse md:flex-row items-center justify-between bg-[#E6E9F2]  py-8 md:px-14 px-5 mt-6 rounded-xl min-w-full"
           >
             <div className="md:pl-8 mt-10 md:mt-0">
               <p className="md:text-base text-orange-600 pb-1">{slide.offer}</p>
